@@ -12,8 +12,8 @@ import {
 
 const bookWithYear = createBook({
   title: "1984",
-  author: "Джоржд Оруэлл",
-  year: 1948,
+  author: "Джордж Оруэлл",
+  year: 1949,
   genre: "fiction",
 });
 
@@ -64,10 +64,19 @@ console.log("inactive:", getStatusColor("inactive"));
 console.log("new:", getStatusColor("new"));
 
 console.log("\nФорматирование строк:");
-console.log('capitalizeFirstLetter("hello"):', capitalizeFirstLetter("hello"));
-console.log('capitalizeFirstLetter("hello", true):', capitalizeFirstLetter("hello", true));
+console.log(
+  'capitalizeFirstLetter("hello"):',
+  capitalizeFirstLetter("hello")
+);
+console.log(
+  'capitalizeFirstLetter("hello", true):',
+  capitalizeFirstLetter("hello", true)
+);
 console.log('trimAndFormat("  hello world  "):', trimAndFormat("  hello world  "));
-console.log('trimAndFormat("  hello world  ", true):', trimAndFormat("  hello world  ", true));
+console.log(
+  'trimAndFormat("  hello world  ", true):',
+  trimAndFormat("  hello world  ", true)
+);
 
 console.log("\nПервые элементы массивов:");
 console.log("numbers:", firstNumber);

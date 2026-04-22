@@ -1,71 +1,126 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
-  createUser,
-  createBook,
   calculateArea,
-  getStatusColor,
   capitalizeFirstLetter,
-  trimAndFormat,
-  getFirstElement,
+  createBook,
+  createUser,
   findById,
+  getFirstElement,
+  getStatusColor,
+  trimAndFormat,
+  type Book,
+  type HasId,
 } from "./tasks";
 
 describe("createUser", () => {
-  it("creates user", () => {
-    const user = createUser(1, "Катя");
-    expect(user.isActive).toBe(true);
+  it("creates user with default isActive=true", () => {
+    const user = createUser(1, "Alice", "alice@example.com");
+    expect(user).toEqual({
+      id: 1,
+      name: "Alice",
+      email: "alice@example.com",
+      isActive: true,
+    });
+  });
+
+  it("creates user with provided isActive", () => {
+    const user = createUser(2, "Bob", undefined, false);
+    expect(user.isActive).toBe(false);
   });
 });
 
 describe("createBook", () => {
-  it("creates book", () => {
-    const book = createBook({
+  it("returns book with year", () => {
+    const book: Book = {
       title: "1984",
-      author: "Оруэлл",
+      author: "George Orwell",
+      year: 1949,
       genre: "fiction",
-    });
+    };
+    expect(createBook(book)).toEqual(book);
+  });
 
-    expect(book.title).toBe("1984");
+  it("returns book without optional year", () => {
+    const book: Book = {
+      title: "Sapiens",
+      author: "Yuval Noah Harari",
+      genre: "non-fiction",
+    };
+    expect(createBook(book)).toEqual(book);
   });
 });
 
 describe("calculateArea", () => {
-  it("circle", () => {
-    expect(calculateArea("circle", 5)).toBeGreaterThan(70);
+  it("calculates circle area", () => {
+    expect(calculateArea("circle", 5)).toBeCloseTo(78.5398, 4);
   });
 
-  it("square", () => {
+  it("calculates square area", () => {
     expect(calculateArea("square", 4)).toBe(16);
   });
 });
 
 describe("getStatusColor", () => {
-  it("active", () => {
+  it("returns green for active", () => {
     expect(getStatusColor("active")).toBe("green");
   });
-});
 
-describe("capitalizeFirstLetter", () => {
-  it("works", () => {
-    expect(capitalizeFirstLetter("hello")).toBe("Hello");
+  it("returns red for inactive", () => {
+    expect(getStatusColor("inactive")).toBe("red");
+  });
+
+  it("returns blue for new", () => {
+    expect(getStatusColor("new")).toBe("blue");
   });
 });
 
-describe("trimAndFormat", () => {
-  it("works", () => {
-    expect(trimAndFormat("  hi  ")).toBe("hi");
+describe("string formatters", () => {
+  it("capitalizes first letter", () => {
+    expect(capitalizeFirstLetter("hello")).toBe("Hello");
+  });
+
+  it("capitalizes and uppercases when uppercase=true", () => {
+    expect(capitalizeFirstLetter("hello", true)).toBe("HELLO");
+  });
+
+  it("trims spaces", () => {
+    expect(trimAndFormat("  hello world  ")).toBe("hello world");
+  });
+
+  it("trims and uppercases when uppercase=true", () => {
+    expect(trimAndFormat("  hello world  ", true)).toBe("HELLO WORLD");
   });
 });
 
 describe("getFirstElement", () => {
-  it("works", () => {
+  it("returns first number from array", () => {
     expect(getFirstElement([1, 2, 3])).toBe(1);
+  });
+
+  it("returns first string from array", () => {
+    expect(getFirstElement(["a", "b", "c"])).toBe("a");
+  });
+
+  it("returns undefined for empty array", () => {
+    expect(getFirstElement<number>([])).toBeUndefined();
   });
 });
 
 describe("findById", () => {
-  it("finds item", () => {
-    const arr = [{ id: 1 }, { id: 2 }];
-    expect(findById(arr, 2)).toEqual({ id: 2 });
+  interface Product extends HasId {
+    name: string;
+  }
+
+  const products: Product[] = [
+    { id: 1, name: "One" },
+    { id: 2, name: "Two" },
+  ];
+
+  it("finds item by id", () => {
+    expect(findById(products, 2)).toEqual({ id: 2, name: "Two" });
+  });
+
+  it("returns undefined when id is not found", () => {
+    expect(findById(products, 999)).toBeUndefined();
   });
 });
